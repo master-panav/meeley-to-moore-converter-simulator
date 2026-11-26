@@ -1,0 +1,2980 @@
+{
+  "mealyToMoore": [
+    {
+      "id": "MM-01",
+      "title": "Basic Mealy Machine — Single Incoming Output per State (No Split Beyond Dedicated Initial State)",
+      "category": "Normal / Baseline",
+      "description": "Every state p in {q0, q1} receives only a single unique output symbol across all incoming transitions: InOut(q0) = {0}, InOut(q1) = {1}. Verifies that neither q0 nor q1 splits into multiple output variants, while (q0,⊥) is created as the dedicated pre-input initial state and (q0,0) handles transitions returning to q0.",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "a",
+          "b"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "a": "q0",
+            "b": "q1"
+          },
+          "q1": {
+            "a": "q0",
+            "b": "q1"
+          }
+        },
+        "lam": {
+          "q0": {
+            "a": "0",
+            "b": "1"
+          },
+          "q1": {
+            "a": "0",
+            "b": "1"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q0,0)",
+          "(q1,1)"
+        ],
+        "Sigma": [
+          "a",
+          "b"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "a": "(q0,0)",
+            "b": "(q1,1)"
+          },
+          "(q0,0)": {
+            "a": "(q0,0)",
+            "b": "(q1,1)"
+          },
+          "(q1,1)": {
+            "a": "(q0,0)",
+            "b": "(q1,1)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q0,0)": "0",
+          "(q1,1)": "1"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q0,0)": [
+            "q0",
+            "0"
+          ],
+          "(q1,1)": [
+            "q1",
+            "1"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "0"
+          ],
+          "q1": [
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "a"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "b"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "a",
+            "b",
+            "a"
+          ],
+          "mealy_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "b",
+            "b",
+            "a",
+            "b"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-02",
+      "title": "Single State Requiring Splitting (Two Distinct Incoming Outputs on q1)",
+      "category": "State Splitting",
+      "description": "State q0 has no incoming transitions (InOut(q0) = ∅), while state q1 receives output '0' on input 'a' and output '1' on input 'b' (InOut(q1) = {0, 1}). Verifies that q1 splits into (q1,0) and (q1,1) while q0 remains only the dedicated initial state (q0,⊥).",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "a",
+          "b"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "a": "q1",
+            "b": "q1"
+          },
+          "q1": {
+            "a": "q1",
+            "b": "q1"
+          }
+        },
+        "lam": {
+          "q0": {
+            "a": "0",
+            "b": "1"
+          },
+          "q1": {
+            "a": "1",
+            "b": "0"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,0)",
+          "(q1,1)"
+        ],
+        "Sigma": [
+          "a",
+          "b"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "a": "(q1,0)",
+            "b": "(q1,1)"
+          },
+          "(q1,0)": {
+            "a": "(q1,1)",
+            "b": "(q1,0)"
+          },
+          "(q1,1)": {
+            "a": "(q1,1)",
+            "b": "(q1,0)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,0)": "0",
+          "(q1,1)": "1"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,0)": [
+            "q1",
+            "0"
+          ],
+          "(q1,1)": [
+            "q1",
+            "1"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [],
+          "q1": [
+            "0",
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "a"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "b"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "a",
+            "a",
+            "b"
+          ],
+          "mealy_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "b",
+            "a",
+            "b",
+            "a"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-03",
+      "title": "Multiple States Requiring Splitting (Both q1 and q2 Split)",
+      "category": "State Splitting",
+      "description": "Three-state Mealy machine where both q1 and q2 receive outputs '0' and '1' from different transitions (InOut(q1) = {0, 1}, InOut(q2) = {0, 1}), and q0 has no incoming transitions. Produces 5 Moore states: (q0,⊥), (q1,0), (q1,1), (q2,0), (q2,1).",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q1",
+            "1": "q2"
+          },
+          "q1": {
+            "0": "q2",
+            "1": "q1"
+          },
+          "q2": {
+            "0": "q1",
+            "1": "q2"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "0",
+            "1": "1"
+          },
+          "q1": {
+            "0": "0",
+            "1": "1"
+          },
+          "q2": {
+            "0": "1",
+            "1": "0"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,0)",
+          "(q2,1)",
+          "(q2,0)",
+          "(q1,1)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q1,0)",
+            "1": "(q2,1)"
+          },
+          "(q1,0)": {
+            "0": "(q2,0)",
+            "1": "(q1,1)"
+          },
+          "(q2,1)": {
+            "0": "(q1,1)",
+            "1": "(q2,0)"
+          },
+          "(q2,0)": {
+            "0": "(q1,1)",
+            "1": "(q2,0)"
+          },
+          "(q1,1)": {
+            "0": "(q2,0)",
+            "1": "(q1,1)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,0)": "0",
+          "(q2,1)": "1",
+          "(q2,0)": "0",
+          "(q1,1)": "1"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,0)": [
+            "q1",
+            "0"
+          ],
+          "(q2,1)": [
+            "q2",
+            "1"
+          ],
+          "(q2,0)": [
+            "q2",
+            "0"
+          ],
+          "(q1,1)": [
+            "q1",
+            "1"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [],
+          "q1": [
+            "0",
+            "1"
+          ],
+          "q2": [
+            "0",
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0"
+          ],
+          "mealy_outputs": [
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "0",
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-04",
+      "title": "Non-Initial State with Self-Loops Emitting Distinct Outputs",
+      "category": "Self-Loops",
+      "description": "State q1 has self-loops on both '0' (output 'x') and '1' (output 'y'). Verifies that in the converted Moore machine, (q1,x) self-loops on '0' and transitions to (q1,y) on '1', while (q1,y) transitions to (q1,x) on '0' and self-loops on '1'.",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "x",
+          "y"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q1",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q1",
+            "1": "q1"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "x",
+            "1": "x"
+          },
+          "q1": {
+            "0": "x",
+            "1": "y"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,x)",
+          "(q1,y)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "x",
+          "y"
+        ],
+        "Gamma_with_bot": [
+          "x",
+          "y",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q1,x)",
+            "1": "(q1,x)"
+          },
+          "(q1,x)": {
+            "0": "(q1,x)",
+            "1": "(q1,y)"
+          },
+          "(q1,y)": {
+            "0": "(q1,x)",
+            "1": "(q1,y)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,x)": "x",
+          "(q1,y)": "y"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,x)": [
+            "q1",
+            "x"
+          ],
+          "(q1,y)": [
+            "q1",
+            "y"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [],
+          "q1": [
+            "x",
+            "y"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "x"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "x"
+          ],
+          "moore_post_initial_outputs": [
+            "x"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "0"
+          ],
+          "mealy_outputs": [
+            "x",
+            "x"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "x",
+            "x"
+          ],
+          "moore_post_initial_outputs": [
+            "x",
+            "x"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "x",
+            "y",
+            "x",
+            "y"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "x",
+            "y",
+            "x",
+            "y"
+          ],
+          "moore_post_initial_outputs": [
+            "x",
+            "y",
+            "x",
+            "y"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-05",
+      "title": "Initial State with Incoming Edges Carrying Multiple Outputs",
+      "category": "Initial State Edge Case",
+      "description": "Initial state q0 is re-entered from q1 on input '0' with output 'a' and on input '1' with output 'b'. Verifies that q0 generates three distinct Moore states: the dedicated initial state (q0,⊥) (in-degree 0), plus returning states (q0,a) and (q0,b).",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "a",
+          "b"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q1",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q0",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "a",
+            "1": "b"
+          },
+          "q1": {
+            "0": "a",
+            "1": "b"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,a)",
+          "(q1,b)",
+          "(q0,a)",
+          "(q0,b)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "a",
+          "b"
+        ],
+        "Gamma_with_bot": [
+          "a",
+          "b",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q1,a)",
+            "1": "(q1,b)"
+          },
+          "(q1,a)": {
+            "0": "(q0,a)",
+            "1": "(q0,b)"
+          },
+          "(q1,b)": {
+            "0": "(q0,a)",
+            "1": "(q0,b)"
+          },
+          "(q0,a)": {
+            "0": "(q1,a)",
+            "1": "(q1,b)"
+          },
+          "(q0,b)": {
+            "0": "(q1,a)",
+            "1": "(q1,b)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,a)": "a",
+          "(q1,b)": "b",
+          "(q0,a)": "a",
+          "(q0,b)": "b"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,a)": [
+            "q1",
+            "a"
+          ],
+          "(q1,b)": [
+            "q1",
+            "b"
+          ],
+          "(q0,a)": [
+            "q0",
+            "a"
+          ],
+          "(q0,b)": [
+            "q0",
+            "b"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "a",
+            "b"
+          ],
+          "q1": [
+            "a",
+            "b"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "0"
+          ],
+          "mealy_outputs": [
+            "a",
+            "a"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "a",
+            "a"
+          ],
+          "moore_post_initial_outputs": [
+            "a",
+            "a"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "a",
+            "b"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "a",
+            "b"
+          ],
+          "moore_post_initial_outputs": [
+            "a",
+            "b"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "mealy_outputs": [
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          "moore_post_initial_outputs": [
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-06",
+      "title": "Initial State with Direct Self-Loop",
+      "category": "Initial State Self-Loop",
+      "description": "Initial state q0 has a direct self-loop q0 --0/1--> q0 and transition q0 --1/0--> q1. Verifies that on the first '0', the machine moves from (q0,⊥) to (q0,1), and on subsequent '0's it self-loops on (q0,1).",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q0",
+            "1": "q1"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "1",
+            "1": "0"
+          },
+          "q1": {
+            "0": "1",
+            "1": "1"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q0,1)",
+          "(q1,0)",
+          "(q1,1)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q0,1)",
+            "1": "(q1,0)"
+          },
+          "(q0,1)": {
+            "0": "(q0,1)",
+            "1": "(q1,0)"
+          },
+          "(q1,0)": {
+            "0": "(q0,1)",
+            "1": "(q1,1)"
+          },
+          "(q1,1)": {
+            "0": "(q0,1)",
+            "1": "(q1,1)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q0,1)": "1",
+          "(q1,0)": "0",
+          "(q1,1)": "1"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q0,1)": [
+            "q0",
+            "1"
+          ],
+          "(q1,0)": [
+            "q1",
+            "0"
+          ],
+          "(q1,1)": [
+            "q1",
+            "1"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "1"
+          ],
+          "q1": [
+            "0",
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "1",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "mealy_outputs": [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-07",
+      "title": "Three-Symbol Output Alphabet (3-Way State Split)",
+      "category": "Multi-Output Alphabet",
+      "description": "Output alphabet Γ = {Low, Mid, High} of size 3 over input alphabet Σ = {a, b, c}. State q1 receives all three outputs from q0, splitting a single Mealy state q1 into three Moore states: (q1,Low), (q1,Mid), and (q1,High).",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "a",
+          "b",
+          "c"
+        ],
+        "Gamma": [
+          "Low",
+          "Mid",
+          "High"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "a": "q1",
+            "b": "q1",
+            "c": "q1"
+          },
+          "q1": {
+            "a": "q1",
+            "b": "q1",
+            "c": "q0"
+          }
+        },
+        "lam": {
+          "q0": {
+            "a": "Low",
+            "b": "Mid",
+            "c": "High"
+          },
+          "q1": {
+            "a": "Low",
+            "b": "High",
+            "c": "Mid"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,Low)",
+          "(q1,Mid)",
+          "(q1,High)",
+          "(q0,Mid)"
+        ],
+        "Sigma": [
+          "a",
+          "b",
+          "c"
+        ],
+        "Gamma": [
+          "Low",
+          "Mid",
+          "High"
+        ],
+        "Gamma_with_bot": [
+          "Low",
+          "Mid",
+          "High",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "a": "(q1,Low)",
+            "b": "(q1,Mid)",
+            "c": "(q1,High)"
+          },
+          "(q1,Low)": {
+            "a": "(q1,Low)",
+            "b": "(q1,High)",
+            "c": "(q0,Mid)"
+          },
+          "(q1,Mid)": {
+            "a": "(q1,Low)",
+            "b": "(q1,High)",
+            "c": "(q0,Mid)"
+          },
+          "(q1,High)": {
+            "a": "(q1,Low)",
+            "b": "(q1,High)",
+            "c": "(q0,Mid)"
+          },
+          "(q0,Mid)": {
+            "a": "(q1,Low)",
+            "b": "(q1,Mid)",
+            "c": "(q1,High)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,Low)": "Low",
+          "(q1,Mid)": "Mid",
+          "(q1,High)": "High",
+          "(q0,Mid)": "Mid"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,Low)": [
+            "q1",
+            "Low"
+          ],
+          "(q1,Mid)": [
+            "q1",
+            "Mid"
+          ],
+          "(q1,High)": [
+            "q1",
+            "High"
+          ],
+          "(q0,Mid)": [
+            "q0",
+            "Mid"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "Mid"
+          ],
+          "q1": [
+            "Low",
+            "Mid",
+            "High"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "a"
+          ],
+          "mealy_outputs": [
+            "Low"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "Low"
+          ],
+          "moore_post_initial_outputs": [
+            "Low"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "b",
+            "c",
+            "a"
+          ],
+          "mealy_outputs": [
+            "Mid",
+            "Mid",
+            "Low"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "Mid",
+            "Mid",
+            "Low"
+          ],
+          "moore_post_initial_outputs": [
+            "Mid",
+            "Mid",
+            "Low"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "c",
+            "b",
+            "c"
+          ],
+          "mealy_outputs": [
+            "High",
+            "High",
+            "Mid"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "High",
+            "High",
+            "Mid"
+          ],
+          "moore_post_initial_outputs": [
+            "High",
+            "High",
+            "Mid"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 121
+    },
+    {
+      "id": "MM-08",
+      "title": "Mealy Machine with Unreachable State (Reachability Pruning Verification)",
+      "category": "Unreachable States",
+      "description": "State q_dead has outgoing transitions to q0 and q1 with outputs that would otherwise cause extra splits, but q_dead is unreachable from q0. Verifies that reachable-only construction prunes q_dead and prevents spurious splitting of reachable states.",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1",
+          "q_dead"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q1",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q1",
+            "1": "q1"
+          },
+          "q_dead": {
+            "0": "q0",
+            "1": "q1"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "0",
+            "1": "0"
+          },
+          "q1": {
+            "0": "0",
+            "1": "0"
+          },
+          "q_dead": {
+            "0": "1",
+            "1": "1"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,0)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q1,0)",
+            "1": "(q1,0)"
+          },
+          "(q1,0)": {
+            "0": "(q1,0)",
+            "1": "(q1,0)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,0)": "0"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,0)": [
+            "q1",
+            "0"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [],
+          "q1": [
+            "0"
+          ]
+        },
+        "unreachable_mealy_states": [
+          "q_dead"
+        ]
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0",
+            "0",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-09",
+      "title": "Single-State Mealy Machine (1-s Complement / Bit Inverter)",
+      "category": "Single-State Boundary",
+      "description": "Minimal 1-state Mealy machine Q = {q0} that inverts binary inputs (0 -> 1, 1 -> 0). Verifies that a 1-state Mealy machine with 2 distinct self-loop outputs converts into a 3-state Moore machine: (q0,⊥), (q0,0), and (q0,1).",
+      "originalMealy": {
+        "Q": [
+          "q0"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "1",
+            "1": "0"
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q0,1)",
+          "(q0,0)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q0,1)",
+            "1": "(q0,0)"
+          },
+          "(q0,1)": {
+            "0": "(q0,1)",
+            "1": "(q0,0)"
+          },
+          "(q0,0)": {
+            "0": "(q0,1)",
+            "1": "(q0,0)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q0,1)": "1",
+          "(q0,0)": "0"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q0,1)": [
+            "q0",
+            "1"
+          ],
+          "(q0,0)": [
+            "q0",
+            "0"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "0",
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "mealy_outputs": [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MM-10",
+      "title": "Partial Deterministic Mealy Machine (Undefined Transition Preservation)",
+      "category": "Partial Machine",
+      "description": "Partial deterministic Mealy machine where δ(q1, '1') is undefined (null). Verifies that converted Moore states (q1,0) and (q1,1) also leave transition on '1' undefined and halt at the exact same step index as the original Mealy machine.",
+      "originalMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "q0",
+        "allowPartial": true,
+        "delta": {
+          "q0": {
+            "0": "q1",
+            "1": "q0"
+          },
+          "q1": {
+            "0": "q1",
+            "1": null
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "1",
+            "1": "0"
+          },
+          "q1": {
+            "0": "0",
+            "1": null
+          }
+        }
+      },
+      "expectedMoore": {
+        "Q": [
+          "(q0,⊥)",
+          "(q1,1)",
+          "(q0,0)",
+          "(q1,0)"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "Gamma_with_bot": [
+          "0",
+          "1",
+          "⊥"
+        ],
+        "q0": "(q0,⊥)",
+        "delta": {
+          "(q0,⊥)": {
+            "0": "(q1,1)",
+            "1": "(q0,0)"
+          },
+          "(q1,1)": {
+            "0": "(q1,0)"
+          },
+          "(q0,0)": {
+            "0": "(q1,1)",
+            "1": "(q0,0)"
+          },
+          "(q1,0)": {
+            "0": "(q1,0)"
+          }
+        },
+        "lam": {
+          "(q0,⊥)": "⊥",
+          "(q1,1)": "1",
+          "(q0,0)": "0",
+          "(q1,0)": "0"
+        },
+        "state_map": {
+          "(q0,⊥)": [
+            "q0",
+            "⊥"
+          ],
+          "(q1,1)": [
+            "q1",
+            "1"
+          ],
+          "(q0,0)": [
+            "q0",
+            "0"
+          ],
+          "(q1,0)": [
+            "q1",
+            "0"
+          ]
+        },
+        "incoming_outputs": {
+          "q0": [
+            "0"
+          ],
+          "q1": [
+            "0",
+            "1"
+          ]
+        },
+        "unreachable_mealy_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "mealy_outputs": [],
+          "moore_raw_outputs": [
+            "⊥"
+          ],
+          "moore_post_initial_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "0"
+          ],
+          "mealy_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "0",
+            "1",
+            "0"
+          ],
+          "moore_post_initial_outputs": [
+            "0",
+            "1",
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "⊥",
+            "1"
+          ],
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "status": "PARTIAL_HALT"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    }
+  ],
+  "mooreToMealy": [
+    {
+      "id": "MoM-01",
+      "title": "Moore Machine with Distinct Destination-State Outputs",
+      "category": "Normal / Baseline",
+      "description": "Three-state Moore machine where states s0, s1, s2 have distinct outputs 'a', 'b', 'c'. Verifies that every Mealy transition q --x--> p receives λ'(q,x) = λ(p) (destination output) rather than λ(q) (source output).",
+      "originalMoore": {
+        "Q": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "a",
+          "b",
+          "c"
+        ],
+        "q0": "s0",
+        "delta": {
+          "s0": {
+            "0": "s1",
+            "1": "s2"
+          },
+          "s1": {
+            "0": "s2",
+            "1": "s0"
+          },
+          "s2": {
+            "0": "s0",
+            "1": "s1"
+          }
+        },
+        "lam": {
+          "s0": "a",
+          "s1": "b",
+          "s2": "c"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "a",
+          "b",
+          "c"
+        ],
+        "q0": "s0",
+        "delta": {
+          "s0": {
+            "0": "s1",
+            "1": "s2"
+          },
+          "s1": {
+            "0": "s2",
+            "1": "s0"
+          },
+          "s2": {
+            "0": "s0",
+            "1": "s1"
+          }
+        },
+        "lam": {
+          "s0": {
+            "0": "b",
+            "1": "c"
+          },
+          "s1": {
+            "0": "c",
+            "1": "a"
+          },
+          "s2": {
+            "0": "a",
+            "1": "b"
+          }
+        },
+        "pre_input_initial_output": "a",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "a"
+          ],
+          "moore_initial_output": "a",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "a",
+            "b"
+          ],
+          "moore_initial_output": "a",
+          "moore_post_initial_outputs": [
+            "b"
+          ],
+          "mealy_outputs": [
+            "b"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "a",
+            "c"
+          ],
+          "moore_initial_output": "a",
+          "moore_post_initial_outputs": [
+            "c"
+          ],
+          "mealy_outputs": [
+            "c"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "a",
+            "b",
+            "c",
+            "b"
+          ],
+          "moore_initial_output": "a",
+          "moore_post_initial_outputs": [
+            "b",
+            "c",
+            "b"
+          ],
+          "mealy_outputs": [
+            "b",
+            "c",
+            "b"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "1",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "a",
+            "c",
+            "b",
+            "c"
+          ],
+          "moore_initial_output": "a",
+          "moore_post_initial_outputs": [
+            "c",
+            "b",
+            "c"
+          ],
+          "mealy_outputs": [
+            "c",
+            "b",
+            "c"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MoM-02",
+      "title": "Moore Machine with Unique Pre-Input Initial State Output",
+      "category": "Initial Output Semantics",
+      "description": "Initial state s_init has output 'INIT' which never appears on any other state, and s_init has no incoming edges. Verifies that 'INIT' is preserved in preInputInitialOutput metadata while all converted Mealy transitions emit only '0' or '1'.",
+      "originalMoore": {
+        "Q": [
+          "s_init",
+          "s_zero",
+          "s_one"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "INIT",
+          "0",
+          "1"
+        ],
+        "q0": "s_init",
+        "delta": {
+          "s_init": {
+            "0": "s_zero",
+            "1": "s_one"
+          },
+          "s_zero": {
+            "0": "s_zero",
+            "1": "s_one"
+          },
+          "s_one": {
+            "0": "s_zero",
+            "1": "s_one"
+          }
+        },
+        "lam": {
+          "s_init": "INIT",
+          "s_zero": "0",
+          "s_one": "1"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "s_init",
+          "s_zero",
+          "s_one"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "INIT",
+          "0",
+          "1"
+        ],
+        "q0": "s_init",
+        "delta": {
+          "s_init": {
+            "0": "s_zero",
+            "1": "s_one"
+          },
+          "s_zero": {
+            "0": "s_zero",
+            "1": "s_one"
+          },
+          "s_one": {
+            "0": "s_zero",
+            "1": "s_one"
+          }
+        },
+        "lam": {
+          "s_init": {
+            "0": "0",
+            "1": "1"
+          },
+          "s_zero": {
+            "0": "0",
+            "1": "1"
+          },
+          "s_one": {
+            "0": "0",
+            "1": "1"
+          }
+        },
+        "pre_input_initial_output": "INIT",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "INIT"
+          ],
+          "moore_initial_output": "INIT",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "INIT",
+            "0"
+          ],
+          "moore_initial_output": "INIT",
+          "moore_post_initial_outputs": [
+            "0"
+          ],
+          "mealy_outputs": [
+            "0"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "INIT",
+            "1"
+          ],
+          "moore_initial_output": "INIT",
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "INIT",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_initial_output": "INIT",
+          "moore_post_initial_outputs": [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MoM-03",
+      "title": "Moore Machine with Self-Loops and Cross-Transitions",
+      "category": "Self-Loops",
+      "description": "Two-state Moore machine where both states have self-loops on '0' and cross-transitions on '1'. Verifies that self-loops in Mealy emit λ(q) (since destination equals source) while cross-transitions emit the opposite state's output.",
+      "originalMoore": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "even",
+          "odd"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q1",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": "even",
+          "q1": "odd"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "q0",
+          "q1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "even",
+          "odd"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q1"
+          },
+          "q1": {
+            "0": "q1",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "even",
+            "1": "odd"
+          },
+          "q1": {
+            "0": "odd",
+            "1": "even"
+          }
+        },
+        "pre_input_initial_output": "even",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "even"
+          ],
+          "moore_initial_output": "even",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "even",
+            "even"
+          ],
+          "moore_initial_output": "even",
+          "moore_post_initial_outputs": [
+            "even"
+          ],
+          "mealy_outputs": [
+            "even"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "even",
+            "odd"
+          ],
+          "moore_initial_output": "even",
+          "moore_post_initial_outputs": [
+            "odd"
+          ],
+          "mealy_outputs": [
+            "odd"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "even",
+            "odd",
+            "odd",
+            "even",
+            "odd"
+          ],
+          "moore_initial_output": "even",
+          "moore_post_initial_outputs": [
+            "odd",
+            "odd",
+            "even",
+            "odd"
+          ],
+          "mealy_outputs": [
+            "odd",
+            "odd",
+            "even",
+            "odd"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MoM-04",
+      "title": "Moore Machine with Three-Symbol Input Alphabet",
+      "category": "Multi-Input Alphabet",
+      "description": "Moore machine over Σ = {req, ack, rst} (multi-character tokens) and Γ = {IDLE, BUSY, ERR}. Verifies multi-character token handling and 3-column Mealy transition projection.",
+      "originalMoore": {
+        "Q": [
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "Sigma": [
+          "req",
+          "ack",
+          "rst"
+        ],
+        "Gamma": [
+          "IDLE",
+          "BUSY",
+          "ERR"
+        ],
+        "q0": "S0",
+        "delta": {
+          "S0": {
+            "req": "S1",
+            "ack": "S2",
+            "rst": "S0"
+          },
+          "S1": {
+            "req": "S2",
+            "ack": "S0",
+            "rst": "S0"
+          },
+          "S2": {
+            "req": "S2",
+            "ack": "S2",
+            "rst": "S0"
+          }
+        },
+        "lam": {
+          "S0": "IDLE",
+          "S1": "BUSY",
+          "S2": "ERR"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "Sigma": [
+          "req",
+          "ack",
+          "rst"
+        ],
+        "Gamma": [
+          "IDLE",
+          "BUSY",
+          "ERR"
+        ],
+        "q0": "S0",
+        "delta": {
+          "S0": {
+            "req": "S1",
+            "ack": "S2",
+            "rst": "S0"
+          },
+          "S1": {
+            "req": "S2",
+            "ack": "S0",
+            "rst": "S0"
+          },
+          "S2": {
+            "req": "S2",
+            "ack": "S2",
+            "rst": "S0"
+          }
+        },
+        "lam": {
+          "S0": {
+            "req": "BUSY",
+            "ack": "ERR",
+            "rst": "IDLE"
+          },
+          "S1": {
+            "req": "ERR",
+            "ack": "IDLE",
+            "rst": "IDLE"
+          },
+          "S2": {
+            "req": "ERR",
+            "ack": "ERR",
+            "rst": "IDLE"
+          }
+        },
+        "pre_input_initial_output": "IDLE",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "IDLE"
+          ],
+          "moore_initial_output": "IDLE",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "req"
+          ],
+          "moore_raw_outputs": [
+            "IDLE",
+            "BUSY"
+          ],
+          "moore_initial_output": "IDLE",
+          "moore_post_initial_outputs": [
+            "BUSY"
+          ],
+          "mealy_outputs": [
+            "BUSY"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "req",
+            "ack"
+          ],
+          "moore_raw_outputs": [
+            "IDLE",
+            "BUSY",
+            "IDLE"
+          ],
+          "moore_initial_output": "IDLE",
+          "moore_post_initial_outputs": [
+            "BUSY",
+            "IDLE"
+          ],
+          "mealy_outputs": [
+            "BUSY",
+            "IDLE"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "req",
+            "req",
+            "rst"
+          ],
+          "moore_raw_outputs": [
+            "IDLE",
+            "BUSY",
+            "ERR",
+            "IDLE"
+          ],
+          "moore_initial_output": "IDLE",
+          "moore_post_initial_outputs": [
+            "BUSY",
+            "ERR",
+            "IDLE"
+          ],
+          "mealy_outputs": [
+            "BUSY",
+            "ERR",
+            "IDLE"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 121
+    },
+    {
+      "id": "MoM-05",
+      "title": "Single-State Moore Machine (Constant Output Transducer)",
+      "category": "Single-State Boundary",
+      "description": "Single-state Moore machine Q = {q0} with λ(q0) = '1' over Σ = {0, 1}. Converts to a 1-state Mealy machine where both self-loops emit '1' and preInputInitialOutput = '1'.",
+      "originalMoore": {
+        "Q": [
+          "q0"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": "1"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "q0"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "1"
+        ],
+        "q0": "q0",
+        "delta": {
+          "q0": {
+            "0": "q0",
+            "1": "q0"
+          }
+        },
+        "lam": {
+          "q0": {
+            "0": "1",
+            "1": "1"
+          }
+        },
+        "pre_input_initial_output": "1",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "1"
+          ],
+          "moore_initial_output": "1",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "1",
+            "1"
+          ],
+          "moore_initial_output": "1",
+          "moore_post_initial_outputs": [
+            "1"
+          ],
+          "mealy_outputs": [
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "moore_initial_output": "1",
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "1"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "1"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MoM-06",
+      "title": "Moore Machine with Unreachable State",
+      "category": "Unreachable States",
+      "description": "State s_unused is unreachable from s0. Verifies that default Moore->Mealy conversion preserves s_unused while flagging WARN_UNREACHABLE_STATES, and optional pruneUnreachable removes it without affecting reachable behavior.",
+      "originalMoore": {
+        "Q": [
+          "s0",
+          "s1",
+          "s_unused"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "s0",
+        "delta": {
+          "s0": {
+            "0": "s0",
+            "1": "s1"
+          },
+          "s1": {
+            "0": "s0",
+            "1": "s1"
+          },
+          "s_unused": {
+            "0": "s1",
+            "1": "s0"
+          }
+        },
+        "lam": {
+          "s0": "0",
+          "s1": "1",
+          "s_unused": "1"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "s0",
+          "s1",
+          "s_unused"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "0",
+          "1"
+        ],
+        "q0": "s0",
+        "delta": {
+          "s0": {
+            "0": "s0",
+            "1": "s1"
+          },
+          "s1": {
+            "0": "s0",
+            "1": "s1"
+          },
+          "s_unused": {
+            "0": "s1",
+            "1": "s0"
+          }
+        },
+        "lam": {
+          "s0": {
+            "0": "0",
+            "1": "1"
+          },
+          "s1": {
+            "0": "0",
+            "1": "1"
+          },
+          "s_unused": {
+            "0": "1",
+            "1": "0"
+          }
+        },
+        "pre_input_initial_output": "0",
+        "unreachable_moore_states": [
+          "s_unused"
+        ]
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "0"
+          ],
+          "moore_initial_output": "0",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "0",
+            "0",
+            "1"
+          ],
+          "moore_initial_output": "0",
+          "moore_post_initial_outputs": [
+            "0",
+            "1"
+          ],
+          "mealy_outputs": [
+            "0",
+            "1"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "1",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "moore_initial_output": "0",
+          "moore_post_initial_outputs": [
+            "1",
+            "1",
+            "0"
+          ],
+          "mealy_outputs": [
+            "1",
+            "1",
+            "0"
+          ],
+          "status": "COMPLETE"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    },
+    {
+      "id": "MoM-07",
+      "title": "Partial Deterministic Moore Machine",
+      "category": "Partial Machine",
+      "description": "Moore machine with allowPartial=true where δ(s1, '1') is undefined (null). Verifies that converted Mealy machine preserves undefined δ'(s1, '1') and λ'(s1, '1') and halts identically on input '01'.",
+      "originalMoore": {
+        "Q": [
+          "s0",
+          "s1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "A",
+          "B"
+        ],
+        "q0": "s0",
+        "allowPartial": true,
+        "delta": {
+          "s0": {
+            "0": "s1",
+            "1": "s0"
+          },
+          "s1": {
+            "0": "s0",
+            "1": null
+          }
+        },
+        "lam": {
+          "s0": "A",
+          "s1": "B"
+        }
+      },
+      "expectedMealy": {
+        "Q": [
+          "s0",
+          "s1"
+        ],
+        "Sigma": [
+          "0",
+          "1"
+        ],
+        "Gamma": [
+          "A",
+          "B"
+        ],
+        "q0": "s0",
+        "delta": {
+          "s0": {
+            "0": "s1",
+            "1": "s0"
+          },
+          "s1": {
+            "0": "s0"
+          }
+        },
+        "lam": {
+          "s0": {
+            "0": "B",
+            "1": "A"
+          },
+          "s1": {
+            "0": "A"
+          }
+        },
+        "pre_input_initial_output": "A",
+        "unreachable_moore_states": []
+      },
+      "sampleRuns": [
+        {
+          "input": [],
+          "moore_raw_outputs": [
+            "A"
+          ],
+          "moore_initial_output": "A",
+          "moore_post_initial_outputs": [],
+          "mealy_outputs": [],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "0"
+          ],
+          "moore_raw_outputs": [
+            "A",
+            "A",
+            "B",
+            "A"
+          ],
+          "moore_initial_output": "A",
+          "moore_post_initial_outputs": [
+            "A",
+            "B",
+            "A"
+          ],
+          "mealy_outputs": [
+            "A",
+            "B",
+            "A"
+          ],
+          "status": "COMPLETE"
+        },
+        {
+          "input": [
+            "0",
+            "1"
+          ],
+          "moore_raw_outputs": [
+            "A",
+            "B"
+          ],
+          "moore_initial_output": "A",
+          "moore_post_initial_outputs": [
+            "B"
+          ],
+          "mealy_outputs": [
+            "B"
+          ],
+          "status": "PARTIAL_HALT"
+        }
+      ],
+      "exhaustiveCheckedCount": 31
+    }
+  ]
+}
