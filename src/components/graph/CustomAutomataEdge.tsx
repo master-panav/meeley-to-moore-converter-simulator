@@ -35,6 +35,9 @@ export interface CustomEdgeData {
   route?: EdgeRoute;
   /** When set on an active edge, a token travels along it; a new value restarts the animation. */
   animateKey?: number;
+  /** Attachment angles on the source/target circles, spread apart by the layout. */
+  srcAngle?: number;
+  tgtAngle?: number;
   animateMs?: number;
 }
 
@@ -149,8 +152,11 @@ export const CustomAutomataEdge: React.FC<EdgeProps> = ({ id, source, target, ma
     const inner = edgeData.route.points.slice(1, -1).filter(farFromStates);
     const firstTowards = inner[0] ?? t.c;
     const lastFrom = inner[inner.length - 1] ?? s.c;
-    const u1 = unit(s.c, firstTowards);
-    const u2 = unit(t.c, lastFrom);
+    // Use the attachment angles assigned by the layout (so arrows don't share a point), if any.
+    const u1 =
+      edgeData.srcAngle !== undefined ? { x: Math.cos(edgeData.srcAngle), y: Math.sin(edgeData.srcAngle) } : unit(s.c, firstTowards);
+    const u2 =
+      edgeData.tgtAngle !== undefined ? { x: Math.cos(edgeData.tgtAngle), y: Math.sin(edgeData.tgtAngle) } : unit(t.c, lastFrom);
     const start = { x: s.c.x + u1.x * s.r, y: s.c.y + u1.y * s.r };
     const end = { x: t.c.x + u2.x * (t.r + ARROW_GAP), y: t.c.y + u2.y * (t.r + ARROW_GAP) };
     edgePath = smoothPath([start, ...inner, end]);

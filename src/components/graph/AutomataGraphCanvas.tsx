@@ -26,7 +26,7 @@ import { AutomatonMachine, MealyMachine, MooreMachine } from '../../core/types';
 import { MealyStateNode, NodeEmphasis } from './MealyStateNode';
 import { MooreStateNode } from './MooreStateNode';
 import { CustomAutomataEdge, TransitionBadgeItem, EdgeEmphasis } from './CustomAutomataEdge';
-import { getLayoutedElements, getNodeDiameter, LayoutDirection, pickAutoDirection, EdgeRoute } from './graphLayout';
+import { getLayoutedElements, getNodeDiameter, LayoutDirection, pickAutoDirection, EdgeRoute, assignPorts } from './graphLayout';
 
 const nodeTypes = {
   mealyState: MealyStateNode,
@@ -231,7 +231,8 @@ export const AutomataGraphCanvas: React.FC<AutomataGraphCanvasProps> = ({
       }
       return { ...e, data: { ...e.data, loopAngle } };
     });
-    return { nodes: laid.nodes, edges, dir };
+    // Separate arrows that would otherwise meet a state at the same point.
+    return { nodes: laid.nodes, edges: dir === 'CIRCULAR' ? edges : assignPorts(laid.nodes, edges), dir };
   }, [machine, isMealy, layoutDir, size.w, size.h]);
   const effectiveDir = layout.dir;
 

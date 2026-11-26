@@ -110,7 +110,7 @@ export function getLayoutedElements(
     rankdir: direction,
     // Edge labels are laid out as real objects, so dagre keeps edges and labels apart.
     nodesep: 48,
-    edgesep: 24,
+    edgesep: 36,
     ranksep: 64,
     marginx: 40,
     marginy: 40,
@@ -165,4 +165,92 @@ export function getLayoutedElements(
   });
 
   return { nodes: layoutedNodes, edges: routedEdges };
+}
+
+type P = { x: number; y: number };
+
+/** Inner route points that are not hugging either endpoint state (shared with the edge renderer). */
+export function routeInnerPoints(route: EdgeRoute, rs: number, rt: number): P[] {
+  return route.points
+    .slice(1, -1)
+    .filter(
+      (p) =>
+        Math.hypot(p.x - route.from.x, p.y - route.from.y) > rs + 36 &&
+        Math.hypot(p.x - route.to.x, p.y - route.to.y) > rt + 36
+    );
+}
+
+/**
+ * Give every edge its own attachment point on each state's circle.
+ * Without this, edges arriving from similar directions all aim at the centre and meet the
+ * circle at the same point, so their arrowheads pile on top of each other. Attachment angles
+ * closer than MIN_SEP are pushed apart; self-loops (which occupy a fixed sector) do not move.
+ */
+export function assignPorts(nodes: Node[], edges: Edge[]): Edge[] {
+  const MIN_SEP = (30 * Math.PI) / 180;
+  const LOOP_HALF = (32 * Math.PI) / 180;
+  const radius = new Map(nodes.map((n) => [n.id, diameterOf(n) / 2]));
+
+  type Att = { edge: number; end: 'src' | 'tgt' | 'loop'; angle: number };
+  const perNode = new Map<string, Att[]>();
+  const add = (id: string, a: Att) => {
+    if (!perNode.has(id)) perNode.set(id, []);
+    perNode.get(id)!.push(a);
+  };
+
+  edges.forEach((e, i) => {
+    const data = e.data as { route?: EdgeRoute; loopAngle?: number } | undefined;
+    if (e.source === e.target) {
+      const a = data?.loopAngle ?? -Math.PI / 2;
+      add(e.source, { edge: i, end: 'loop', angle: a - LOOP_HALF });
+      add(e.source, { edge: i, end: 'loop', angle: a + LOOP_HALF });
+      return;
+    }
+    const route = data?.route;
+    if (!route) return;
+    const inner = routeInnerPoints(route, radius.get(e.source) ?? 28, radius.get(e.target) ?? 28);
+    const towards = inner[0] ?? route.to;
+    const from = inner[inner.length - 1] ?? route.from;
+    add(e.source, { edge: i, end: 'src', angle: Math.atan2(towards.y - route.from.y, towards.x - route.from.x) });
+    add(e.target, { edge: i, end: 'tgt', angle: Math.atan2(from.y - route.to.y, from.x - route.to.x) });
+  });
+
+  const TWO_PI = Math.PI * 2;
+  const norm = (a: number) => ((a % TWO_PI) + TWO_PI) % TWO_PI;
+  const result = new Map<string, number>(); // `${edge}|${end}` -> angle
+
+  for (const atts of perNode.values()) {
+    atts.forEach((a) => (a.angle = norm(a.angle)));
+    // Relax: repeatedly push apart neighbours (around the circle) that are too close.
+    for (let iter = 0; iter < 40; iter++) {
+      atts.sort((a, b) => a.angle - b.angle);
+      let moved = false;
+      for (let k = 0; k < atts.length && atts.length > 1; k++) {
+        const a = atts[k];
+        const b = atts[(k + 1) % atts.length];
+        let gap = b.angle - a.angle;
+        if (k === atts.length - 1) gap += TWO_PI;
+        if (gap < MIN_SEP - 1e-6) {
+          const push = (MIN_SEP - gap) / 2;
+          const aFixed = a.end === 'loop';
+          const bFixed = b.end === 'loop';
+          if (aFixed && bFixed) continue;
+          if (!aFixed) a.angle = norm(a.angle - (bFixed ? push * 2 : push));
+          if (!bFixed) b.angle = norm(b.angle + (aFixed ? push * 2 : push));
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    atts.forEach((a) => {
+      if (a.end !== 'loop') result.set(`${a.edge}|${a.end}`, a.angle);
+    });
+  }
+
+  return edges.map((e, i) => {
+    const srcAngle = result.get(`${i}|src`);
+    const tgtAngle = result.get(`${i}|tgt`);
+    if (srcAngle === undefined && tgtAngle === undefined) return e;
+    return { ...e, data: { ...e.data, srcAngle, tgtAngle } };
+  });
 }
