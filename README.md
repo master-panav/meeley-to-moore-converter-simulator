@@ -79,8 +79,5 @@ All required academic documentation is organized inside `docs/`:
 
 ## 5. Team Contribution (Tutorial Batch `[TUTORIAL_BATCH_CODE]`)
 
-- `[STUDENT_1_NAME]` (`[STUDENT_1_ENROLLMENT_NO]`) — Lead Systems Architect & Theory Specialist
-- `[STUDENT_2_NAME]` (`[STUDENT_2_ENROLLMENT_NO]`) — Core Algorithms Engineer
-- `[STUDENT_3_NAME]` (`[STUDENT_3_ENROLLMENT_NO]`) — Graph Visualization Specialist
-- `[STUDENT_4_NAME]` (`[STUDENT_4_ENROLLMENT_NO]`) — Simulator & Equivalence Specialist
-- `[STUDENT_5_NAME]` (`[STUDENT_5_ENROLLMENT_NO]`) — QA Automation Lead & Technical Author
+- `Manan Garg` (`S24CSEU0104`) — Lead Systems Architect & Theory Specialist
+- `Panav Gupta` (`S24CSEU1876`) — Core Algorithms Engineer
